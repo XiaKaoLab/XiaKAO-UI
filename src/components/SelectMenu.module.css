@@ -1,0 +1,97 @@
+/* 胶囊入口与附着文字菜单共用一条边框。 */
+/* Created on 2026-10-21; Updated on 2026-12-30 */
+/* @author: https://github.com/Linmoqian */
+.root {
+  position: relative;
+  min-width: 0;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: var(--x-control-size, 44px);
+  padding: 0 10px;
+  border: 1px solid var(--x-edge, var(--c-edge, #d8e1ed));
+  border-radius: 24px;
+  background: var(--x-card, var(--c-surface-card, #fff));
+  color: var(--x-muted, var(--c-ink-muted, #526783));
+  font: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.trigger > svg {
+  flex-shrink: 0;
+}
+.trigger:focus-visible {
+  outline: 1px solid var(--x-accent, var(--c-accent, #1e5bb8));
+  outline-offset: 2px;
+}
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.root[data-open="true"] {
+  z-index: 40;
+}
+.root[data-open="true"] .trigger {
+  border-radius: 20px 20px 0 0;
+  border-bottom-color: transparent;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.menu {
+  position: absolute;
+  top: calc(100% - 1px);
+  right: 0;
+  width: 100%;
+  max-height: min(352px, 60vh);
+  padding: 3px 0 5px;
+  border: 1px solid var(--x-edge, var(--c-edge, #d8e1ed));
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+  background: var(--x-card, var(--c-surface-card, #fff));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.menu::-webkit-scrollbar {
+  display: none;
+}
+.menu > button {
+  display: block;
+  width: 100%;
+  min-height: var(--x-control-size, 44px);
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--x-muted, var(--c-ink-muted, #526783));
+  font: inherit;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.menu > button[aria-checked="true"],
+.menu > button:hover:not(:disabled),
+.menu > button:focus-visible {
+  color: var(--x-accent, var(--c-accent, #1e5bb8));
+}
+.menu > button:focus-visible {
+  outline: 1px solid var(--x-edge, var(--c-edge, #d8e1ed));
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.menu > button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

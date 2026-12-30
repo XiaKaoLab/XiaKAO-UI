@@ -1,0 +1,227 @@
+/* 信号工作台布局与坐标系。控件颜色、字体、触控和焦点来自组件库。
+ * Created on 2026-12-30
+ * @author: https://github.com/Linmoqian
+ */
+body { margin: 0; }
+.workbench {
+  --pad: clamp(12px, 3vw, 44px);
+  min-height: 100dvh;
+  background: var(--c-surface);
+}
+.topbar, .tools, .source, .scope h2, .scope figcaption, .key, .workbench footer, .copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topbar {
+  padding: 10px var(--pad);
+  background: var(--c-surface-card);
+  border-bottom: 1px solid var(--c-edge);
+}
+.topbar strong {
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.topbar h1 {
+  padding-left: 20px;
+  margin: 0 auto 0 10px;
+  font: inherit;
+  color: var(--c-ink-secondary);
+  border-left: 1px solid var(--c-edge-strong);
+}
+.workbench main {
+  max-width: 1640px;
+  margin: auto;
+  padding: 0 var(--pad) var(--pad);
+}
+.tools {
+  flex-wrap: wrap;
+  margin: clamp(12px, 2.8vh, 24px) 0;
+  font-size: 13px;
+}
+.tools > :first-child { min-width: 156px; }
+.tools > :nth-child(2) { min-width: 112px; }
+.source, .workbench footer, .scope figcaption, .time-axis {
+  font-size: 12px;
+  color: var(--c-ink-muted);
+}
+.source { margin-left: auto; }
+.workbench section {
+  background: var(--c-surface-card);
+  border: 1px solid var(--c-edge);
+  border-radius: var(--ui-radius-panel);
+}
+.scope {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 18vw, 280px);
+}
+.scope figure {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(360px, 100dvh - 300px, 780px);
+  margin: 0;
+  padding: 20px 28px 16px 20px;
+}
+.scope figcaption { gap: 22px; }
+.scope figcaption > :first-child { margin-right: auto; }
+.key::before {
+  content: "";
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+.raw { color: var(--c-success); }
+.smooth { color: var(--c-accent); }
+.plot {
+  flex: 1;
+  position: relative;
+  margin: 24px 0 0 44px;
+  background-image:
+    linear-gradient(var(--c-canvas-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-canvas-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--c-canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-canvas-grid) 1px, transparent 1px);
+  background-size: 10% calc(100% / 6), 10% calc(100% / 6), 2% calc(100% / 30), 2% calc(100% / 30);
+  box-shadow: inset -1px -1px var(--c-canvas-grid-major);
+  font: 12px/1.5 var(--font-mono);
+  color: var(--c-ink-muted);
+}
+.plot::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px solid var(--c-canvas-grid-axis);
+}
+.plot svg, .plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plot polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.plot .raw { stroke-width: 1.4; }
+.x-label, .y-label { position: absolute; }
+.x-label { top: calc(100% + 8px); transform: translateX(-50%); }
+.y-label { right: calc(100% + 10px); transform: translateY(-50%); }
+.time-axis { margin: 32px 0 0 44px; text-align: center; }
+.cursor {
+  position: absolute;
+  height: 100%;
+  border-left: 1px dashed var(--c-ink-secondary);
+}
+.cursor i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--c-surface-card);
+  background: currentColor;
+  box-shadow: 0 0 0 1px currentColor;
+  border-radius: 50%;
+  transform: translate(-55%, -50%);
+}
+.time-tag {
+  position: absolute;
+  padding: 3px 7px;
+  background: var(--c-inverse);
+  color: var(--c-inverse-ink);
+  transform: translate(-50%, -50%);
+  border-radius: 4px;
+}
+.plot input {
+  appearance: none;
+  cursor: crosshair;
+  margin: 0;
+  opacity: 0;
+}
+.plot:has(input:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 4px;
+}
+.plot input::-webkit-slider-thumb { appearance: none; width: 1px; }
+.plot input::-moz-range-thumb { width: 1px; border: none; }
+.scope aside {
+  display: grid;
+  align-content: center;
+  padding: 24px;
+  border-left: 1px solid var(--c-edge);
+}
+.scope h2 {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.scope dl { display: grid; gap: 14px; margin: 0; }
+.scope .samples {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--c-edge);
+  margin-bottom: 20px;
+}
+.scope dt, .scope small { font-size: 13px; color: var(--c-ink-muted); }
+.scope dd { margin: 2px 0 0; font: 22px/1.35 var(--font-mono); }
+.samples dd { color: var(--c-accent); }
+.samples:not([data-mode="smooth"]) > :first-child dd { color: var(--c-success); }
+.workbench footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--c-edge);
+}
+.workbench .progress { flex: 1; min-width: 0; margin-left: 8px; }
+.hint { margin-left: 20px; }
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 10px;
+}
+.swatches code { display: flex; align-items: center; gap: 6px; }
+.swatches i {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: 1px solid var(--c-edge);
+}
+.workbench pre {
+  padding: 12px;
+  background: var(--c-surface-muted);
+  border-radius: var(--ui-radius-control);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12px/1.6 var(--font-mono);
+}
+@media (max-width: 820px) {
+  .scope { grid-template-columns: 1fr; }
+  .scope figure { min-height: clamp(312px, 50dvh, 460px); }
+  .scope aside {
+    grid-template-columns: 1fr 1fr;
+    padding: 14px;
+    border-top: 1px solid var(--c-edge);
+    border-left: none;
+  }
+  .scope h2 { grid-row: 1; margin-bottom: 10px; }
+  .scope dl { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .scope .samples { margin-bottom: 0; border: none; padding: 0; }
+  .scope dd { font-size: 16px; }
+  .hint { display: none; }
+}
+@media (max-width: 580px) {
+  .topbar { gap: 6px; }
+  .topbar strong { margin-right: auto; font-size: 16px; }
+  .topbar h1 { display: none; }
+  .tools { gap: 8px; }
+  .tools > :first-child, .tools > :nth-child(2) { flex-grow: 1; }
+  .source { margin-left: 0; flex-wrap: wrap; gap: 4px; }
+  .scope figure { padding: 16px 20px 10px 10px; }
+  .plot { margin-left: 36px; font-size: 11px; }
+  .x-label:nth-of-type(odd) { display: none; }
+  .scope aside { gap: 0 10px; }
+  .scope dl { grid-template-columns: 1fr; }
+  .scope dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; }
+  .scope dd { font-size: 14px; }
+  .scope dt, .scope small { font-size: 12px; }
+  .workbench footer { padding: 10px; gap: 4px; }
+}

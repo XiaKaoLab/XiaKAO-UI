@@ -1,0 +1,187 @@
+/* 蓝图主题变量，作用域内提供字体、语义色、控件材质、尺寸与网格。
+ * Created on 2026-09-01; Updated on 2026-12-30
+ * @author: https://github.com/Linmoqian
+ */
+.xk-theme {
+  --font-display:
+    "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --font-sans:
+    "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, "Cascadia Code", monospace;
+
+  --color-surface: var(--c-surface);
+  --color-surface-card: var(--c-surface-card);
+  --color-surface-inset: var(--c-surface-inset);
+  --color-surface-muted: var(--c-surface-muted);
+  --color-surface-elevated: var(--c-surface-elevated);
+
+  --color-ink: var(--c-ink);
+  --color-ink-secondary: var(--c-ink-secondary);
+  --color-ink-muted: var(--c-ink-muted);
+  --color-ink-faint: var(--c-ink-faint);
+
+  --color-inverse: var(--c-inverse);
+  --color-inverse-ink: var(--c-inverse-ink);
+
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-danger-ink: var(--c-danger-ink);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+
+  --color-edge: var(--c-edge);
+  --color-edge-strong: var(--c-edge-strong);
+
+  --color-hover: var(--c-hover);
+
+  /* rem 保留用户文字缩放；视口项只在上下限之间调整字号。 */
+  --text-micro: clamp(0.6875rem, 0.625rem + 0.15625vw, 0.75rem);
+  --text-micro--line-height: 1.4;
+  --text-xs: clamp(0.75rem, 0.6875rem + 0.15625vw, 0.8125rem);
+  --text-xs--line-height: 1.5;
+  --text-sm: clamp(0.8125rem, 0.75rem + 0.15625vw, 0.875rem);
+  --text-sm--line-height: 1.5;
+  --text-base: clamp(0.875rem, 0.75rem + 0.3125vw, 1rem);
+  --text-base--line-height: 1.5;
+  --text-lg: clamp(1rem, 0.875rem + 0.3125vw, 1.125rem);
+  --text-lg--line-height: 1.4;
+  --text-xl: clamp(1.125rem, 1rem + 0.3125vw, 1.25rem);
+  --text-xl--line-height: 1.4;
+  --text-2xl: clamp(1.375rem, 1.125rem + 0.625vw, 1.625rem);
+  --text-2xl--line-height: 1.35;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+
+  --shadow-sm: var(--ui-shadow-raised);
+  --shadow-md: var(--ui-shadow-raised);
+  --shadow-lg: var(--ui-shadow-overlay);
+  --shadow-xl: var(--ui-shadow-overlay);
+  --shadow-2xl: var(--ui-shadow-overlay);
+
+  /* 画布网格专用（不进 UI 文字语义，避免与 ink-faint 冲突） */
+  --color-canvas-grid: var(--c-canvas-grid);
+  --color-canvas-grid-major: var(--c-canvas-grid-major);
+  --color-canvas-grid-axis: var(--c-canvas-grid-axis);
+
+  /* 浅色蓝图 */
+  color-scheme: light;
+
+  --ui-space: 4px;
+  --ui-radius-control: 8px;
+  --ui-radius-panel: 12px;
+  --ui-control-height: 44px;
+  --ui-duration: 160ms;
+
+  --ui-shadow-raised: 0 2px 6px rgb(14 31 61 / 8%);
+  --ui-shadow-overlay: 0 12px 32px rgb(14 31 61 / 16%);
+  --ui-backdrop: rgb(14 31 61 / 35%);
+  --control-shell: linear-gradient(90deg, #e0e9f6, #b8c9e2);
+  --control-bezel: linear-gradient(90deg, #edf3fc, #91aacc);
+  --control-well: linear-gradient(90deg, #93accf, #c5d4eb);
+  --control-base: linear-gradient(90deg, #dce7f6, #9fb6d7);
+  --control-cap: linear-gradient(90deg, #dce8fa, #abc2e2);
+  --control-cap-disabled: linear-gradient(90deg, #cbd8eb, #a8bbd6);
+  --control-edge: #9bb1d0;
+  --control-tick: #526987;
+  --control-highlight: rgb(255 255 255 / 55%);
+  --control-shadow: rgb(14 31 61 / 28%);
+  --control-raised-shadow:
+    inset 1px 1px 2px var(--control-highlight),
+    4px 6px 14px var(--control-shadow);
+  --control-inset-shadow:
+    inset 3px 1px 8px var(--control-shadow),
+    inset -1px 0 2px var(--control-highlight);
+
+  --c-surface: #eef2f7;
+  --c-surface-card: #ffffff;
+  --c-surface-inset: #e1e7f0;
+  --c-surface-muted: #f3f6fa;
+  --c-surface-elevated: #ffffff;
+
+  --c-ink: #0e1f3d;
+  --c-ink-secondary: #3d5478;
+  /* 辅助文字在最深的浅色面板上也保持至少 4.5:1。 */
+  --c-ink-muted: #4f6583;
+  --c-ink-faint: #526987;
+
+  --c-inverse: #0e1f3d;
+  --c-inverse-ink: #ffffff;
+
+  --c-accent: #1e5bb8;
+  --c-accent-ink: #ffffff;
+  --c-danger-ink: #ffffff;
+  --c-accent-soft: rgba(30, 91, 184, 0.1);
+  --c-success: #176f62;
+  --c-warning: #8b5811;
+  --c-danger: #bc2525;
+
+  --c-edge: rgba(14, 31, 61, 0.1);
+  --c-edge-strong: rgba(14, 31, 61, 0.18);
+
+  --c-hover: rgba(14, 31, 61, 0.05);
+
+  --c-canvas-grid: rgba(14, 31, 61, 0.055);
+  --c-canvas-grid-major: rgba(14, 31, 61, 0.13);
+  --c-canvas-grid-axis: rgba(30, 91, 184, 0.45);
+}
+
+/* 深色蓝图：深靛蓝底、雾白文字与琥珀强调。 */
+.xk-theme[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ui-shadow-raised: 0 2px 6px rgb(0 0 0 / 20%);
+  --ui-shadow-overlay: 0 12px 32px rgb(0 0 0 / 35%);
+  --ui-backdrop: rgb(0 0 0 / 50%);
+  --control-shell: linear-gradient(90deg, #2c456b, #152b4d);
+  --control-bezel: linear-gradient(90deg, #38557d, #1a3358);
+  --control-well: linear-gradient(90deg, #0a1830, #274268);
+  --control-base: linear-gradient(90deg, #304c76, #1d375e);
+  --control-cap: linear-gradient(90deg, #41658e, #28456d);
+  --control-cap-disabled: linear-gradient(90deg, #293e5f, #1a2e4c);
+  --control-edge: #49678e;
+  --control-tick: #b4c5df;
+  --control-highlight: rgb(220 230 242 / 18%);
+  --control-shadow: rgb(0 0 0 / 40%);
+
+  --c-surface: #0e1f3d;
+  --c-surface-card: #142a4d;
+  --c-surface-inset: #0a1830;
+  --c-surface-muted: #0c1d38;
+  --c-surface-elevated: #1a3358;
+
+  --c-ink: #dce6f2;
+  --c-ink-secondary: #9db2d4;
+  /* 深色浮层比页面更亮，分别校验辅助与弱提示文字。 */
+  --c-ink-muted: #96abcd;
+  --c-ink-faint: #859dc1;
+
+  --c-inverse: #dce6f2;
+  --c-inverse-ink: #0e1f3d;
+
+  --c-accent: #f5a524;
+  --c-accent-ink: #0e1f3d;
+  --c-danger-ink: #0e1f3d;
+  --c-accent-soft: rgba(245, 165, 36, 0.14);
+  --c-success: #4ecdc4;
+  --c-warning: #ffc857;
+  --c-danger: #ff6b6b;
+
+  --c-edge: rgba(220, 230, 242, 0.08);
+  --c-edge-strong: rgba(220, 230, 242, 0.16);
+
+  --c-hover: rgba(220, 230, 242, 0.05);
+
+  --c-canvas-grid: rgba(220, 230, 242, 0.055);
+  --c-canvas-grid-major: rgba(220, 230, 242, 0.13);
+  --c-canvas-grid-axis: rgba(245, 165, 36, 0.55);
+}

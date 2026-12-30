@@ -1,0 +1,37 @@
+/* 机器人与工具使用相同比例缩放，留出左上角工具位置。
+ * Created on 2026-10-18; Updated on 2026-12-30
+ * @author: https://github.com/Linmoqian
+ */
+.root {
+  position: relative;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: var(--x-muted, #506789);
+}
+.robot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0.82em;
+  height: 0.82em;
+}
+.tool {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.5em;
+  height: 0.5em;
+  background: transparent;
+  color: var(--x-accent, #245cba);
+}
+.tool > svg {
+  width: 0.44em;
+  height: 0.44em;
+  stroke-width: 1.8;
+}

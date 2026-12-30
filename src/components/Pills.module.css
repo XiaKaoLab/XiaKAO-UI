@@ -1,0 +1,73 @@
+/* 信息胶囊与模式切换：轻底色、细边框、常规字重与44px触控。
+ * Created on 2026-10-18; Updated on 2026-12-30
+ * @author: https://github.com/Linmoqian
+ */
+.info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 9px;
+  border: 1px solid var(--x-edge);
+  border-radius: var(--x-pill-radius);
+  background: var(--x-card);
+  color: var(--x-muted);
+  font-size: var(--text-micro, 0.6875rem);
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.info[data-tone="accent"] {
+  color: var(--x-accent);
+}
+.info[data-tone="success"] {
+  color: var(--x-success);
+}
+.info[data-tone="warning"] {
+  color: var(--x-warning);
+}
+.info[data-tone="danger"] {
+  color: var(--x-danger);
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid var(--x-edge);
+  border-radius: var(--x-pill-radius);
+  background: var(--x-card);
+}
+.modes > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--x-control-size);
+  min-width: var(--x-control-size);
+  padding: 0 15px;
+  border: 1px solid transparent;
+  border-radius: var(--x-pill-radius);
+  background: transparent;
+  color: var(--x-muted);
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: 400;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.modes > button[aria-checked="true"] {
+  border-color: var(--x-edge);
+  background: var(--x-card);
+  color: var(--x-accent);
+}
+.modes > button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

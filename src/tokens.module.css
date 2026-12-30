@@ -1,0 +1,43 @@
+/* 组件变量读取当前主题或宿主变量，缺省时使用浅色蓝图。
+ * Created on 2026-10-18; Updated on 2026-12-30
+ * @author: https://github.com/Linmoqian
+ */
+.root {
+  --x-accent: var(--c-accent, #1e5bb8);
+  --x-on-accent: var(--c-accent-ink, #fff);
+  --x-accent-soft: var(--c-accent-soft, rgb(30 91 184 / 10%));
+  --x-bg: var(--c-surface, #eef2f7);
+  --x-card: var(--c-surface-card, #fff);
+  --x-ink: var(--c-ink, #0e1f3d);
+  --x-muted: var(--c-ink-muted, #4f6583);
+  --x-edge: var(--c-edge, rgb(14 31 61 / 10%));
+  --x-success: var(--c-success, #176f62);
+  --x-danger: var(--c-danger, #bc2525);
+  --x-warning: var(--c-warning, #8b5811);
+  --x-shadow: var(--ui-shadow-raised, 0 2px 6px rgb(14 31 61 / 8%));
+  --x-radius: var(--ui-radius-panel, 12px);
+  --x-control-size: max(44px, var(--ui-control-height, 44px));
+  --x-control-radius: var(--ui-radius-control, 8px);
+  --x-pill-radius: 999px;
+  --x-dialog-radius: var(--x-radius);
+  font-family: var(--font-sans, "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif);
+  font-size: var(--text-sm, 0.875rem);
+  font-weight: 400;
+  line-height: 1.5;
+  font-synthesis: none;
+  color: var(--x-ink);
+  accent-color: var(--x-accent);
+}
+.root,
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+.root :where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--x-accent);
+  outline-offset: 3px;
+}
